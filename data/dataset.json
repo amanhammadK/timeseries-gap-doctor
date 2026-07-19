@@ -1,0 +1,272 @@
+[
+  {
+    "city": "London",
+    "date": "2024-01-01",
+    "temp_high": 15,
+    "temp_low": 2,
+    "precipitation": 8.4,
+    "humidity": 89,
+    "condition": "snow"
+  },
+  {
+    "city": "New York",
+    "date": "2024-02-02",
+    "temp_high": 17,
+    "temp_low": 6,
+    "precipitation": 12.8,
+    "humidity": 52,
+    "condition": "cloudy"
+  },
+  {
+    "city": "Tokyo",
+    "date": "2024-03-03",
+    "temp_high": 22,
+    "temp_low": 8,
+    "precipitation": 7.1,
+    "humidity": 79,
+    "condition": "cloudy"
+  },
+  {
+    "city": "Berlin",
+    "date": "2024-04-04",
+    "temp_high": 18,
+    "temp_low": 11,
+    "precipitation": 4.6,
+    "humidity": 45,
+    "condition": "windy"
+  },
+  {
+    "city": "Sydney",
+    "date": "2024-05-05",
+    "temp_high": 26,
+    "temp_low": 11,
+    "precipitation": 9.5,
+    "humidity": 78,
+    "condition": "snow"
+  },
+  {
+    "city": "London",
+    "date": "2024-06-06",
+    "temp_high": 25,
+    "temp_low": 13,
+    "precipitation": 11.1,
+    "humidity": 81,
+    "condition": "cloudy"
+  },
+  {
+    "city": "New York",
+    "date": "2024-07-07",
+    "temp_high": 24,
+    "temp_low": 16,
+    "precipitation": 12.5,
+    "humidity": 44,
+    "condition": "sunny"
+  },
+  {
+    "city": "Tokyo",
+    "date": "2024-08-08",
+    "temp_high": 18,
+    "temp_low": 13,
+    "precipitation": 13.2,
+    "humidity": 78,
+    "condition": "sunny"
+  },
+  {
+    "city": "Berlin",
+    "date": "2024-09-09",
+    "temp_high": 22,
+    "temp_low": 9,
+    "precipitation": 4.9,
+    "humidity": 77,
+    "condition": "cloudy"
+  },
+  {
+    "city": "Sydney",
+    "date": "2024-10-10",
+    "temp_high": 18,
+    "temp_low": 9,
+    "precipitation": 9.6,
+    "humidity": 71,
+    "condition": "sunny"
+  },
+  {
+    "city": "London",
+    "date": "2024-11-11",
+    "temp_high": 17,
+    "temp_low": 8,
+    "precipitation": 6.9,
+    "humidity": 57,
+    "condition": "snow"
+  },
+  {
+    "city": "New York",
+    "date": "2024-12-12",
+    "temp_high": 14,
+    "temp_low": 0,
+    "precipitation": 1.2,
+    "humidity": 56,
+    "condition": "rain"
+  },
+  {
+    "city": "Tokyo",
+    "date": "2024-01-13",
+    "temp_high": 18,
+    "temp_low": 7,
+    "precipitation": 7.7,
+    "humidity": 41,
+    "condition": "sunny"
+  },
+  {
+    "city": "Berlin",
+    "date": "2024-02-14",
+    "temp_high": 18,
+    "temp_low": 4,
+    "precipitation": 1.6,
+    "humidity": 46,
+    "condition": "rain"
+  },
+  {
+    "city": "Sydney",
+    "date": "2024-03-15",
+    "temp_high": 19,
+    "temp_low": 12,
+    "precipitation": 14.4,
+    "humidity": 94,
+    "condition": "sunny"
+  },
+  {
+    "city": "London",
+    "date": "2024-04-16",
+    "temp_high": 19,
+    "temp_low": 13,
+    "precipitation": 13.9,
+    "humidity": 43,
+    "condition": "snow"
+  },
+  {
+    "city": "New York",
+    "date": "2024-05-17",
+    "temp_high": 23,
+    "temp_low": 11,
+    "precipitation": 6.0,
+    "humidity": 44,
+    "condition": "windy"
+  },
+  {
+    "city": "Tokyo",
+    "date": "2024-06-18",
+    "temp_high": 27,
+    "temp_low": 17,
+    "precipitation": 11.7,
+    "humidity": 57,
+    "condition": "rain"
+  },
+  {
+    "city": "Berlin",
+    "date": "2024-07-19",
+    "temp_high": 20,
+    "temp_low": 14,
+    "precipitation": 5.0,
+    "humidity": 66,
+    "condition": "sunny"
+  },
+  {
+    "city": "Sydney",
+    "date": "2024-08-20",
+    "temp_high": 19,
+    "temp_low": 13,
+    "precipitation": 10.6,
+    "humidity": 40,
+    "condition": "sunny"
+  },
+  {
+    "city": "London",
+    "date": "2024-09-21",
+    "temp_high": 19,
+    "temp_low": 6,
+    "precipitation": 7.3,
+    "humidity": 83,
+    "condition": "windy"
+  },
+  {
+    "city": "New York",
+    "date": "2024-10-22",
+    "temp_high": 15,
+    "temp_low": 7,
+    "precipitation": 7.6,
+    "humidity": 86,
+    "condition": "cloudy"
+  },
+  {
+    "city": "Tokyo",
+    "date": "2024-11-23",
+    "temp_high": 15,
+    "temp_low": 3,
+    "precipitation": 5.8,
+    "humidity": 65,
+    "condition": "snow"
+  },
+  {
+    "city": "Berlin",
+    "date": "2024-12-24",
+    "temp_high": 11,
+    "temp_low": 6,
+    "precipitation": 4.0,
+    "humidity": 91,
+    "condition": "windy"
+  },
+  {
+    "city": "Sydney",
+    "date": "2024-01-25",
+    "temp_high": 14,
+    "temp_low": 8,
+    "precipitation": 3.2,
+    "humidity": 65,
+    "condition": "windy"
+  },
+  {
+    "city": "London",
+    "date": "2024-02-26",
+    "temp_high": 19,
+    "temp_low": 6,
+    "precipitation": 1.5,
+    "humidity": 49,
+    "condition": "cloudy"
+  },
+  {
+    "city": "New York",
+    "date": "2024-03-27",
+    "temp_high": 19,
+    "temp_low": 10,
+    "precipitation": 0.1,
+    "humidity": 79,
+    "condition": "rain"
+  },
+  {
+    "city": "Tokyo",
+    "date": "2024-04-01",
+    "temp_high": 24,
+    "temp_low": 12,
+    "precipitation": 5.8,
+    "humidity": 44,
+    "condition": "sunny"
+  },
+  {
+    "city": "Berlin",
+    "date": "2024-05-02",
+    "temp_high": 21,
+    "temp_low": 12,
+    "precipitation": 9.5,
+    "humidity": 40,
+    "condition": "windy"
+  },
+  {
+    "city": "Sydney",
+    "date": "2024-06-03",
+    "temp_high": 24,
+    "temp_low": 16,
+    "precipitation": 9.3,
+    "humidity": 48,
+    "condition": "windy"
+  }
+]
