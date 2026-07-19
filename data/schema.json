@@ -5,11 +5,26 @@
   "items": {
     "type": "object",
     "properties": {
-      "id": {
+      "city": {
         "type": "string"
       },
-      "metadata": {
-        "type": "object"
+      "date": {
+        "type": "string"
+      },
+      "temp_high": {
+        "type": "integer"
+      },
+      "temp_low": {
+        "type": "integer"
+      },
+      "precipitation": {
+        "type": "number"
+      },
+      "humidity": {
+        "type": "integer"
+      },
+      "condition": {
+        "type": "string"
       }
     }
   }
