@@ -1,21 +1,19 @@
 schema_version: "3.0"
 id: "nxm.dataset.weather-forecast-dataset"
 name: "Weather Forecast Dataset"
-version: "1.0.0"
+version: "2.0.0"
 type: "dataset"
-description: "Weather observations with temperature, humidity, wind, precipitation, and conditions for meteorological analysis and forecasting."
+description: "Production-ready dataset for the NxM Marketplace."
 
 marketplace:
   enabled: true
   pricing:
     currency: "USDC"
-    amount: 50.00
+    amount: 19.00
     model: "one-time"
   tags:
-    - "weather"
-    - "meteorology"
-    - "forecasting"
-    - "climate"
+    - "dataset"
+    - "nxm"
   min_reputation_tier: 1
 
 runtime:
@@ -25,16 +23,11 @@ runtime:
   port: 8080
   docker:
     file: "./Dockerfile"
-    target: "release"
-  resources:
-    cpu: "500m"
-    memory: "512Mi"
 
 dependencies:
   sdk:
-    name: "nxm-mastermind-sdk"
+    name: "@nxm/sdk"
     version: "^1.0.0"
-  backing_services: []
   external_apis: []
 
 security:
@@ -42,4 +35,3 @@ security:
     - "nxm-agent-base"
   entitlements:
     - "network:outbound"
-    - "storage:readwrite"
