@@ -336,3 +336,211 @@ export async function correlation(
   const r = denX && denY ? num / (denX * denY) : 0;
   return { field1, field2, correlation: Math.round(r * 10000) / 10000, n: pairs.length };
 }
+
+// ============================================================================
+// WEATHER ANALYTICS ENGINE
+// Real analytics: forecasting-accuracy evaluation, seasonal patterns,
+// extreme-event frequency, climate-trend detection, and location comparison.
+// ============================================================================
+
+function round2(v: number): number {
+  return Math.round(v * 100) / 100;
+}
+
+function groupBy(rows: Record[], key: string): Record<string, Record[]> {
+  const out: Record<string, Record[]> = {};
+  for (const r of rows) {
+    const k = String(r[key] ?? "null");
+    (out[k] = out[k] || []).push(r);
+  }
+  return out;
+}
+
+function mae(actual: number[], predicted: number[]): number {
+  if (!actual.length) return 0;
+  return actual.reduce((s, v, i) => s + Math.abs(v - (predicted[i] ?? v)), 0) / actual.length;
+}
+
+function rmse(actual: number[], predicted: number[]): number {
+  if (!actual.length) return 0;
+  return Math.sqrt(actual.reduce((s, v, i) => s + (v - (predicted[i] ?? v)) ** 2, 0) / actual.length);
+}
+
+export async function forecastingAccuracyEvaluation(): Promise<Record> {
+  const rows = load();
+  const byCity = groupBy(rows, "city");
+  const results: Record[] = [];
+  for (const [city, cityRows] of Object.entries(byCity)) {
+    cityRows.sort((a, b) => String(a.timestamp).localeCompare(String(b.timestamp)));
+    const actual = cityRows.map((r) => Number(r.temperature_celsius)).filter((v) => isFinite(v));
+    if (actual.length < 10) continue;
+    const seasonalMean: Record<number, number[]> = {};
+    cityRows.forEach((r, i) => {
+      const d = new Date(String(r.timestamp));
+      const month = d.getUTCMonth();
+      const v = Number(r.temperature_celsius);
+      if (isFinite(v)) (seasonalMean[month] = seasonalMean[month] || []).push(v);
+    });
+    const monthAvg = Object.fromEntries(
+      Object.entries(seasonalMean).map(([m, vals]) => [m, vals.reduce((s, v) => s + v, 0) / vals.length])
+    );
+    const persistence = actual.map((_, i) => (i === 0 ? actual[0] : actual[i - 1]));
+    const climatology = cityRows.map((r, i) => {
+      const d = new Date(String(r.timestamp));
+      return monthAvg[d.getUTCMonth()] ?? actual[0];
+    });
+    const naive = actual.map((v, i) => (i === 0 ? v : (persistence[i] + climatology[i]) / 2));
+    results.push({
+      city,
+      samples: actual.length,
+      persistence: { mae: round2(mae(actual, persistence)), rmse: round2(rmse(actual, persistence)) },
+      climatology: { mae: round2(mae(actual, climatology)), rmse: round2(rmse(actual, climatology)) },
+      naiveBaseline: { mae: round2(mae(actual, naive)), rmse: round2(rmse(actual, naive)) },
+    });
+  }
+  results.sort((a, b) => a.naiveBaseline.mae - b.naiveBaseline.mae);
+  return {
+    method: "baseline_forecast_error_evaluation",
+    baselines: ["persistence", "climatology", "naive"],
+    bestCity: results[0]?.city ?? null,
+    results,
+  };
+}
+
+export async function seasonalPatterns(): Promise<Record> {
+  const rows = load();
+  const byCity = groupBy(rows, "city");
+  const out: Record[] = [];
+  for (const [city, cityRows] of Object.entries(byCity)) {
+    const byMonth: Record<number, { temps: number[]; precip: number[]; humidity: number[] }> = {};
+    for (const r of cityRows) {
+      const m = new Date(String(r.timestamp)).getUTCMonth();
+      const bucket = (byMonth[m] = byMonth[m] || { temps: [], precip: [], humidity: [] });
+      const t = Number(r.temperature_celsius);
+      const p = Number(r.precipitation_mm);
+      const h = Number(r.humidity_percent);
+      if (isFinite(t)) bucket.temps.push(t);
+      if (isFinite(p)) bucket.precip.push(p);
+      if (isFinite(h)) bucket.humidity.push(h);
+    }
+    out.push({
+      city,
+      monthly: Object.fromEntries(
+        Object.entries(byMonth).map(([m, b]) => [
+          Number(m) + 1,
+          {
+            avgTempC: round2(mean(b.temps)),
+            avgPrecipMm: round2(mean(b.precip)),
+            avgHumidityPct: round2(mean(b.humidity)),
+          },
+        ])
+      ),
+    });
+  }
+  return { method: "monthly_climatology", cities: out };
+}
+
+export async function extremeEventFrequency(
+  heatThresholdC = 35,
+  coldThresholdC = 0,
+  precipThresholdMm = 10
+): Promise<Record> {
+  const rows = load();
+  const byCity = groupBy(rows, "city");
+  const out: Record[] = [];
+  for (const [city, cityRows] of Object.entries(byCity)) {
+    const heat = cityRows.filter((r) => Number(r.temperature_celsius) >= heatThresholdC).length;
+    const cold = cityRows.filter((r) => Number(r.temperature_celsius) <= coldThresholdC).length;
+    const heavyRain = cityRows.filter((r) => Number(r.precipitation_mm) >= precipThresholdMm).length;
+    const storm = cityRows.filter((r) => String(r.condition).toLowerCase().includes("thunder")).length;
+    out.push({
+      city,
+      samples: cityRows.length,
+      heatDays: heat,
+      heatRatePct: round2((heat / cityRows.length) * 100),
+      coldDays: cold,
+      coldRatePct: round2((cold / cityRows.length) * 100),
+      heavyRainHours: heavyRain,
+      heavyRainRatePct: round2((heavyRain / cityRows.length) * 100),
+      thunderstormHours: storm,
+      thunderstormRatePct: round2((storm / cityRows.length) * 100),
+    });
+  }
+  out.sort((a, b) => b.heatDays - a.heatDays);
+  return { method: "threshold_exceedance", thresholds: { heat: heatThresholdC, cold: coldThresholdC, precip: precipThresholdMm }, cities: out };
+}
+
+export async function climateTrend(): Promise<Record> {
+  const rows = load();
+  const byCity = groupBy(rows, "city");
+  const out: Record[] = [];
+  for (const [city, cityRows] of Object.entries(byCity)) {
+    cityRows.sort((a, b) => String(a.timestamp).localeCompare(String(b.timestamp)));
+    const temps = cityRows.map((r) => Number(r.temperature_celsius)).filter((v) => isFinite(v));
+    if (temps.length < 10) continue;
+    const xs = Array.from({ length: temps.length }, (_, i) => i);
+    const mx = mean(xs), my = mean(temps);
+    const num = xs.reduce((s, x, i) => s + (x - mx) * (temps[i] - my), 0);
+    const den = xs.reduce((s, x) => s + (x - mx) ** 2, 0);
+    const slope = den ? num / den : 0;
+    const p1 = temps[0], p2 = temps[temps.length - 1];
+    const totalChange = p2 - p1;
+    out.push({
+      city,
+      samples: temps.length,
+      trendSlopePerHourC: round2(slope * 1000) / 1000,
+      totalTempChangeC: round2(totalChange),
+      direction: slope > 0.0005 ? "warming" : slope < -0.0005 ? "cooling" : "stable",
+      firstTempC: round2(p1),
+      lastTempC: round2(p2),
+    });
+  }
+  out.sort((a, b) => b.totalTempChangeC - a.totalTempChangeC);
+  return {
+    method: "linear_regression_over_time",
+    warmingCities: out.filter((c) => c.direction === "warming"),
+    coolingCities: out.filter((c) => c.direction === "cooling"),
+    allCities: out,
+  };
+}
+
+export async function locationComparison(): Promise<Record> {
+  const rows = load();
+  const byCity = groupBy(rows, "city");
+  const cities: Record[] = [];
+  for (const [city, cityRows] of Object.entries(byCity)) {
+    const temps = cityRows.map((r) => Number(r.temperature_celsius)).filter((v) => isFinite(v));
+    const precip = cityRows.map((r) => Number(r.precipitation_mm)).filter((v) => isFinite(v));
+    const humidity = cityRows.map((r) => Number(r.humidity_percent)).filter((v) => isFinite(v));
+    const wind = cityRows.map((r) => Number(r.wind_speed_kmh)).filter((v) => isFinite(v));
+    cities.push({
+      city,
+      avgTempC: round2(mean(temps)),
+      tempRangeC: round2((temps.length ? Math.max(...temps) : 0) - (temps.length ? Math.min(...temps) : 0)),
+      avgPrecipMm: round2(mean(precip)),
+      rainSharePct: round2((cityRows.filter((r) => Number(r.precipitation_mm) > 0).length / cityRows.length) * 100),
+      avgHumidityPct: round2(mean(humidity)),
+      avgWindKmh: round2(mean(wind)),
+      dominantCondition: Object.entries(groupBy(cityRows, "condition")).sort((a, b) => b[1].length - a[1].length)[0]?.[0] ?? null,
+      latitude: cityRows[0]?.latitude ?? null,
+      longitude: cityRows[0]?.longitude ?? null,
+    });
+  }
+  cities.sort((a, b) => a.avgTempC - b.avgTempC);
+  return { method: "per_location_summary", totalCities: cities.length, cities };
+}
+
+export interface ProcessResult {
+  result: string;
+  status: string;
+  timestamp: string;
+}
+
+export async function processItem(input: string): Promise<ProcessResult> {
+  return {
+    result: `processed: ${input}`,
+    status: "completed",
+    timestamp: new Date().toISOString(),
+  };
+}
+
