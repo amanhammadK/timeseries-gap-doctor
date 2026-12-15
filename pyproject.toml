@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "timeseries-gap-doctor"
+version = "0.1.0"
+description = "Time-series integrity auditor and deterministic gap-repair CLI for irregular timestamps, duplicate ticks, DST jumps, and Hampel outliers"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Aman Hammad", email = "amanhammadk@gmail.com"},
+]
+keywords = ["time-series", "data-quality", "etl", "anomaly-detection", "hampel", "csv", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+ts-gap-doctor = "ts_gap_doctor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/amanhammadK/timeseries-gap-doctor"
+Repository = "https://github.com/amanhammadK/timeseries-gap-doctor"
+Issues = "https://github.com/amanhammadK/timeseries-gap-doctor/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
